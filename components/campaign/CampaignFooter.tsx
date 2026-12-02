@@ -51,8 +51,8 @@ export function CampaignFooter() {
             >
               Contact
             </button>
-            <a href="mailto:sales@recurv.tech" style={{ fontSize: 14, color: t.inkSoft, textDecoration: "none" }}>
-              sales@recurv.tech
+            <a href="mailto:riaan@clickmod.co.za" style={{ fontSize: 14, color: t.inkSoft, textDecoration: "none" }}>
+              riaan@clickmod.co.za
             </a>
           </div>
         </div>

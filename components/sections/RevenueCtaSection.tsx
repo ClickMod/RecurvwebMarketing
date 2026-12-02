@@ -61,7 +61,7 @@ export function RevenueCtaSection(props: RevenueCtaSectionProps = {}) {
             <SiteCtaTrio layout="stack" />
             <div className="mt-3" style={{ fontSize: 13, color: t.inkSoft }}>
               Or email{" "}
-              <span style={{ color: t.ink, fontWeight: 600 }}>sales@recurv.tech</span>
+              <span style={{ color: t.ink, fontWeight: 600 }}>riaan@clickmod.co.za</span>
             </div>
           </div>
         </div>
