@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { DemoAccessGate } from "@/components/demo/DemoAccessGate";
 import { GuidedDemoExperience } from "@/components/demo/GuidedDemoExperience";
 import { DEMO_ACCESS_COOKIE, hasDemoAccessCookie } from "@/lib/demo-access";
-import { getFeatureVideos, getGuidedDemoVideos } from "@/lib/strapi";
+import { resolveBookDemoUrl } from "@/lib/site-cta";
+import { getFeatureVideos, getGuidedDemoVideos, getSiteSettings } from "@/lib/strapi";
 
 export const metadata: Metadata = {
   title: "Guided product demo",
@@ -27,14 +28,19 @@ export default async function DemoPage() {
   const unlocked = await hasDemoAccessCookie(cookieStore.get(DEMO_ACCESS_COOKIE)?.value);
   if (!unlocked) return <DemoAccessGate />;
 
-  const [guidedVideos, featureVideos] = await Promise.all([
+  const [guidedVideos, featureVideos, settings] = await Promise.all([
     getGuidedDemoVideos().catch(() => []),
     getFeatureVideos().catch(() => []),
+    getSiteSettings().catch(() => null),
   ]);
 
   return (
     <Suspense>
-      <GuidedDemoExperience guidedVideos={guidedVideos} featureVideos={featureVideos} />
+      <GuidedDemoExperience
+        guidedVideos={guidedVideos}
+        featureVideos={featureVideos}
+        bookDemoUrl={resolveBookDemoUrl(settings?.bookDemoUrl)}
+      />
     </Suspense>
   );
 }

@@ -37,10 +37,12 @@ function AccountButton({ className, source }: { className?: string; source: stri
 
 function BookButton({
   className,
+  href,
   label = BOOK_DEMO_LABEL,
   source,
 }: {
   className?: string;
+  href: string;
   label?: string;
   source: string;
 }) {
@@ -48,7 +50,7 @@ function BookButton({
     <Button
       size="lg"
       variant="secondary"
-      href={BOOK_DEMO_URL}
+      href={href}
       className={className}
       onClick={() => trackDemoEvent("book_demo_clicked", { source })}
     >
@@ -60,9 +62,11 @@ function BookButton({
 export function GuidedDemoExperience({
   guidedVideos,
   featureVideos,
+  bookDemoUrl = BOOK_DEMO_URL,
 }: {
   guidedVideos: GuidedDemoVideo[];
   featureVideos: FeatureVideo[];
+  bookDemoUrl?: string;
 }) {
   const searchParams = useSearchParams();
   const videos = guidedVideos;
@@ -180,7 +184,7 @@ export function GuidedDemoExperience({
             >
               {hasProgress ? "Continue Guided Demo" : "Start Guided Demo"}
             </Button>
-            <BookButton className="min-h-11 w-full justify-center sm:w-auto" source="hero" />
+            <BookButton className="min-h-11 w-full justify-center sm:w-auto" href={bookDemoUrl} source="hero" />
           </div>
         </Container>
       </section>
@@ -221,6 +225,7 @@ export function GuidedDemoExperience({
               <AccountButton className="min-h-11 w-full justify-center" source={onFinal ? "end_of_demo" : "guided_demo"} />
               <BookButton
                 className="min-h-11 w-full justify-center"
+                href={bookDemoUrl}
                 label={onFinal ? "Book a Tailored Demo" : BOOK_DEMO_LABEL}
                 source={onFinal ? "end_of_demo" : "guided_demo"}
               />
@@ -255,7 +260,7 @@ export function GuidedDemoExperience({
             </div>
             <div className="flex flex-col gap-3">
               <AccountButton className="min-h-11 w-full justify-center" source="final" />
-              <BookButton className="min-h-11 w-full justify-center" source="final" />
+              <BookButton className="min-h-11 w-full justify-center" href={bookDemoUrl} source="final" />
             </div>
           </div>
         </Container>

@@ -1,7 +1,3 @@
-/** Existing Recurv demo scheduler. Used when the CMS URL is empty. */
-export const DEFAULT_BOOK_DEMO_URL =
-  "https://clickmoddevptyltd.pipedrive.com/scheduler/1evWEpiG/clickmoddev-pty-ltd-recurv";
-
 export const PIPEDRIVE_FORM_URL =
   "https://webforms.pipedrive.com/f/c5i7nMULYKlwDu9Mamc6pYlltXys3qC120m9OPqWnNaFs0hTUX7tLhHNEZ6MvWdIXx";
 

@@ -20,9 +20,10 @@ import { hasLoggedInSession } from "@/lib/session";
 
 interface SiteHeaderProps {
   industryNavList: StrapiIndustryNavItem[];
+  bookDemoUrl?: string;
 }
 
-export function SiteHeader({ industryNavList }: SiteHeaderProps) {
+export function SiteHeader({ industryNavList, bookDemoUrl = BOOK_DEMO_URL }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [industriesOpen, setIndustriesOpen] = useState(false);
   const [mobileIndustriesOpen, setMobileIndustriesOpen] = useState(false);
@@ -143,7 +144,7 @@ export function SiteHeader({ industryNavList }: SiteHeaderProps) {
           ) : (
             <>
               <Button size="sm" variant="ghost" href={SIGN_UP_URL}>{SIGN_UP_LABEL}</Button>
-              <Button size="sm" variant="secondary" href={BOOK_DEMO_URL}>{BOOK_DEMO_LABEL}</Button>
+              <Button size="sm" variant="secondary" href={bookDemoUrl}>{BOOK_DEMO_LABEL}</Button>
               <Button size="sm" href={VIEW_DEMO_PATH}>{VIEW_DEMO_LABEL}</Button>
             </>
           )}
@@ -252,7 +253,7 @@ export function SiteHeader({ industryNavList }: SiteHeaderProps) {
             ) : (
               <>
                 <Button size="md" className="w-full justify-center" href={VIEW_DEMO_PATH}>{VIEW_DEMO_LABEL}</Button>
-                <Button size="md" variant="secondary" className="w-full justify-center" href={BOOK_DEMO_URL}>{BOOK_DEMO_LABEL}</Button>
+                <Button size="md" variant="secondary" className="w-full justify-center" href={bookDemoUrl}>{BOOK_DEMO_LABEL}</Button>
                 <Button size="md" variant="ghost" className="w-full justify-center" href={SIGN_UP_URL}>{SIGN_UP_LABEL}</Button>
               </>
             )}

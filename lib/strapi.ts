@@ -210,7 +210,6 @@ export interface StrapiCampaignPage {
   finalSecondaryLabel?: string | null;
   finalTertiaryLabel?: string | null;
   headerCtaLabel?: string | null;
-  bookDemoUrl?: string | null;
   fullDemoUrl?: string | null;
   seo?: StrapiSeo | null;
 }
@@ -818,6 +817,19 @@ export async function getCampaignPage(): Promise<StrapiCampaignPage | null> {
   const res = await strapiGet<StrapiSingleResponse<StrapiCampaignPage>>(
     `/campaign-page?${populate}`,
     { tags: ["campaign-page"], allowNotFound: true }
+  );
+  return res.data ?? null;
+}
+
+export interface StrapiSiteSettings {
+  bookDemoUrl?: string | null;
+}
+
+/** Shared marketing settings. Null until the single type is published. */
+export async function getSiteSettings(): Promise<StrapiSiteSettings | null> {
+  const res = await strapiGet<StrapiSingleResponse<StrapiSiteSettings>>(
+    "/site-setting",
+    { tags: ["site-setting"], allowNotFound: true }
   );
   return res.data ?? null;
 }

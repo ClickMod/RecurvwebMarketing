@@ -1,6 +1,11 @@
-/** Pipedrive scheduler for a live walkthrough with the team. */
-export const BOOK_DEMO_URL =
-  "https://clickmoddevptyltd.pipedrive.com/scheduler/1evWEpiG/clickmoddev-pty-ltd-recurv";
+/** Used when Strapi is unavailable or Site settings has no published booking link. */
+export const BOOK_DEMO_URL = "https://freebusy.io/clickmod-Recurv-Demo/demo";
+
+/** Site settings value when present, otherwise the fallback booking link. */
+export function resolveBookDemoUrl(value?: string | null): string {
+  const trimmed = value?.trim();
+  return trimmed || BOOK_DEMO_URL;
+}
 
 /** Recurv app registration. */
 export const SIGN_UP_URL = "https://app.recurv.tech/register";

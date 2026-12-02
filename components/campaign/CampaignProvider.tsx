@@ -1,11 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import {
-  DEFAULT_BOOK_DEMO_URL,
-  QUOTE_FORM_ID,
-  type UtmParams,
-} from "@/components/campaign/constants";
+import { QUOTE_FORM_ID, type UtmParams } from "@/components/campaign/constants";
+import { BOOK_DEMO_URL } from "@/lib/site-cta";
 import { appendUtms, readAndStoreUtms, trackCampaignEvent } from "@/components/campaign/tracking";
 
 interface CampaignContextValue {
@@ -53,7 +50,7 @@ export function CampaignProvider({
   }, [utms]);
 
   const value = useMemo<CampaignContextValue>(() => {
-    const demo = (bookDemoUrl || DEFAULT_BOOK_DEMO_URL).trim();
+    const demo = (bookDemoUrl || BOOK_DEMO_URL).trim();
     const full = fullDemoUrl?.trim() || "";
     return {
       quoteOpen,
