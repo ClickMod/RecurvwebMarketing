@@ -17,11 +17,11 @@ export interface CallSectionProps {
   body?: string;
   /** Label above the phone number, e.g. "DIRECT LINE" or "SCHOOLS TEAM" */
   phoneLabel?: string;
-  /** Display phone number, e.g. "+27 61 586 2591" */
+  /** Display phone number, e.g. "+27 82 416 8273" */
   phone?: string;
-  /** Tel href, e.g. "+27615862591" — digits only, no spaces */
+  /** Tel href, e.g. "+27824168273" — digits only, no spaces */
   phoneTel?: string;
-  /** WhatsApp number for wa.me link, e.g. "27615862591" */
+  /** WhatsApp number for wa.me link, e.g. "27824168273" */
   whatsapp?: string;
   /** Optional second-line note below the phone, e.g. "Or WhatsApp ..." — defaults to auto-generated from whatsapp prop */
   phoneNote?: string;
@@ -37,9 +37,9 @@ const DEFAULTS: Required<CallSectionProps> = {
   headingAccent: "just call?",
   body: "Pick up the phone. A specialist will answer within three rings, between 08:00 and 17:00. No menu trees, no transfers, pure human support.",
   phoneLabel: "DIRECT LINE",
-  phone: "+27 61 586 2591",
-  phoneTel: "27615862591",
-  whatsapp: "27615862591",
+  phone: "+27 82 416 8273",
+  phoneTel: "27824168273",
+  whatsapp: "27824168273",
   phoneNote: "",
   primaryLabel: "Call now",
   secondaryLabel: "Open WhatsApp",

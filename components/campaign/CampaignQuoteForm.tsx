@@ -104,7 +104,7 @@ export function CampaignQuoteForm() {
                 SALES TEAM
               </div>
               <a
-                href="tel:+27615862591"
+                href="tel:+27824168273"
                 className="mt-3 inline-block py-2"
                 style={{
                   fontFamily: t.fontDisplay,
@@ -115,7 +115,7 @@ export function CampaignQuoteForm() {
                   textDecoration: "none",
                 }}
               >
-                +27 61 586 2591
+                +27 82 416 8273
               </a>
             </div>
             <div className="mt-8 flex flex-col gap-3">

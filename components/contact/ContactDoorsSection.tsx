@@ -10,8 +10,8 @@ const DOORS = [
     tag: "SALES",
     title: "Talk to sales",
     desc: "You're evaluating Recurv for your business, want pricing, or need a tailored demo for your team.",
-    email: "christell@clickmod.co.za",
-    phone: "+27 61 586 2591",
+    email: "riaan@clickmod.co.za",
+    phone: "+27 82 416 8273",
     sla: "Reply within 1 business hour",
   },
   {
