@@ -54,7 +54,7 @@ export function PlatformFooter() {
             </p>
             <div className="flex flex-col gap-2.5">
               {column.links.map((link) => (
-                <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center text-[14px] leading-[21px] lg:min-h-0" style={{ color: t.ink }}>
+                <Link key={link.href} href={link.href} className="text-[14px] leading-[21px]" style={{ color: t.ink }}>
                   {link.label}
                 </Link>
               ))}
@@ -63,7 +63,7 @@ export function PlatformFooter() {
                   href="https://recurv.tech"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center text-[14px] leading-[21px] lg:min-h-0"
+                  className="text-[14px] leading-[21px]"
                   style={{ color: t.ink }}
                 >
                   Recurv in South Africa ↗
