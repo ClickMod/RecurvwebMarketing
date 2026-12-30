@@ -9,6 +9,7 @@ const isDev = process.env.NODE_ENV === "development";
 const polyfillStub = "./lib/modern-polyfill.js";
 
 const nextConfig: NextConfig = {
+  skipTrailingSlashRedirect: true,
   experimental: {
     // Production only. Inlines the Tailwind sheet so the first paint does not
     // wait on a render-blocking stylesheet request.

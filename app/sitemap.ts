@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 import { SITE_URL } from "@/lib/site";
+import { isPlatformHost } from "@/lib/platform/hosts";
+import { PLATFORM_INDEXABLE_PATHS, platformCanonical } from "@/lib/platform/seo";
 import {
   BLOG_LISTING_PAGE_SIZE,
   getAllBlogSlugs,
@@ -8,15 +11,25 @@ import {
 
 /**
  * Sitemap for indexable public pages only.
- * Excludes /thank-you, /start, and legal pages (noindex).
+ * Host decides whether this is recurv.tech or platform.recurv.tech.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const host = (await headers()).get("x-forwarded-host") ?? (await headers()).get("host");
+  const buildTime = new Date();
+
+  if (isPlatformHost(host)) {
+    return PLATFORM_INDEXABLE_PATHS.map((path, index) => ({
+      url: platformCanonical(path),
+      lastModified: buildTime,
+      changeFrequency: path === "/" ? "weekly" : "monthly",
+      priority: path === "/" ? 1 : index < 7 ? 0.8 : 0.7,
+    }));
+  }
+
   const [blogSlugs, industrySlugs] = await Promise.all([
     getAllBlogSlugs().catch(() => []),
     getAllIndustrySlugs().catch(() => []),
   ]);
-
-  const buildTime = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
     {

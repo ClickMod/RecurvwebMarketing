@@ -1,9 +1,21 @@
 import { notFound } from "next/navigation";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { CampaignFooter } from "@/components/campaign/CampaignFooter";
 import { CampaignHeader } from "@/components/campaign/CampaignHeader";
 import { CampaignProvider } from "@/components/campaign/CampaignProvider";
 import { resolveBookDemoUrl } from "@/lib/site-cta";
+import { SITE_LOGO, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getCampaignPage, getSiteSettings } from "@/lib/strapi";
+
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}${SITE_LOGO}`,
+};
 
 export default async function CampaignLayout({
   children,
@@ -21,9 +33,16 @@ export default async function CampaignLayout({
       bookDemoUrl={resolveBookDemoUrl(settings?.bookDemoUrl)}
       fullDemoUrl={page.fullDemoUrl}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <CampaignHeader label={page.headerCtaLabel?.trim() || "Book a demo"} />
       {children}
       <CampaignFooter />
+      {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </CampaignProvider>
   );
 }

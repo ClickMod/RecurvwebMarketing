@@ -88,6 +88,14 @@ export function SiteFooter({ industryNavList }: SiteFooterProps) {
                 <li style={{ fontSize: 14, color: t.ink }}>
                   <Link href="/contactus" style={{ color: "inherit", textDecoration: "none" }}>Contact</Link>
                 </li>
+                <li style={{ fontSize: 14, color: t.ink }}>
+                  <a
+                    href="https://platform.recurv.tech"
+                    style={{ color: "inherit", textDecoration: "none" }}
+                  >
+                    Recurv for banks and processors
+                  </a>
+                </li>
               </ul>
             </div>
 
