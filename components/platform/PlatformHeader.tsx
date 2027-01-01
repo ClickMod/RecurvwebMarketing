@@ -76,9 +76,6 @@ export function PlatformHeader() {
         </nav>
 
         <div className="hidden items-center gap-3.5 md:flex">
-          <PlatformButton href="/platform-overview" variant="secondary" size="sm">
-            Download overview
-          </PlatformButton>
           <PlatformButton href="/book-a-demo" size="sm">
             Book a demo
           </PlatformButton>
@@ -131,16 +128,6 @@ export function PlatformHeader() {
             >
               <span className="flex" style={{ fontSize: 16, fontWeight: 450 }}>
                 About
-              </span>
-            </Link>
-            <Link
-              href="/platform-overview"
-              onClick={() => setMenuOpen(false)}
-              className="py-3 transition-opacity duration-[140ms] hover:opacity-70"
-              style={{ color: t.ink, textDecoration: "none", borderBottom: `1px solid ${t.line}` }}
-            >
-              <span className="flex" style={{ fontSize: 16, fontWeight: 450 }}>
-                Download overview
               </span>
             </Link>
             <div className="mt-4" onClick={() => setMenuOpen(false)}>

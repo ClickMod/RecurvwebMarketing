@@ -180,19 +180,6 @@ export const PLATFORM_SEO: Record<string, PlatformSeoPage> = {
       { name: "About", path: "/about" },
     ],
   },
-  overview: {
-    path: "/platform-overview",
-    title: "Download the Recurv Platform Overview | Recurv",
-    description:
-      "Get the Recurv platform overview to share with your team: what it does, how it fits your payment systems, and how it is deployed.",
-    schema: "webpage",
-    index: true,
-    ogAlt: "Download the Recurv platform overview",
-    breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Platform overview", path: "/platform-overview" },
-    ],
-  },
   demo: {
     path: "/book-a-demo",
     title: "Book an Online Demo of the Recurv Platform | Recurv",
@@ -205,14 +192,6 @@ export const PLATFORM_SEO: Record<string, PlatformSeoPage> = {
       { name: "Home", path: "/" },
       { name: "Book a demo", path: "/book-a-demo" },
     ],
-  },
-  overviewThanks: {
-    path: "/platform-overview/thank-you",
-    title: "Your Recurv Platform Overview Is Ready | Recurv",
-    description: "Your Recurv platform overview is ready.",
-    schema: "none",
-    index: false,
-    ogAlt: "Your Recurv platform overview is ready",
   },
   demoThanks: {
     path: "/book-a-demo/thank-you",

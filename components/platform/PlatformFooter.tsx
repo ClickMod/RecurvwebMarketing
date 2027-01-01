@@ -31,9 +31,7 @@ const COLUMNS = [
   },
   {
     title: "RESOURCES",
-    links: [
-      { href: "/platform-overview", label: "Download the platform overview" },
-    ],
+    links: [],
   },
 ];
 
@@ -41,9 +39,19 @@ export function PlatformFooter() {
   return (
     <footer className="pb-[env(safe-area-inset-bottom)] pt-12" style={{ borderTop: `1px solid ${t.line}` }}>
       <PlatformContainer className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[294px_repeat(4,minmax(0,210px))] lg:gap-12">
-        <p className="m-0 max-w-[280px] pt-4 text-[13.5px] leading-[22px]" style={{ color: t.inkSoft }}>
-          White label recurring payments platform for banks, payment processors and mobile money operators.
-        </p>
+        <div className="flex max-w-[280px] flex-col gap-4 pt-4">
+          <p className="m-0 text-[13.5px] leading-[22px]" style={{ color: t.inkSoft }}>
+            White label recurring payments platform for banks, payment processors and mobile money operators.
+          </p>
+          <div className="flex flex-col gap-2">
+            <a href="mailto:riaan@clickmod.co.za" className="text-[14px] leading-[21px]" style={{ color: t.ink }}>
+              riaan@clickmod.co.za
+            </a>
+            <a href="tel:+27824168273" className="text-[14px] leading-[21px]" style={{ color: t.ink }}>
+              +27 82 416 8273
+            </a>
+          </div>
+        </div>
         {COLUMNS.map((column) => (
           <div key={column.title} className="flex flex-col gap-3.5">
             <p

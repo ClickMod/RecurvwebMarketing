@@ -29,8 +29,6 @@ export default function PlatformOverviewPage() {
         title="A recurring payments platform that adds new value to"
         accent="the payment systems you run"
         body="Recurv is a white label payment solution for banks, payment processors and mobile money operators. It adds a business value layer on top of the payment systems you already run: mandates, billing, retries, accounting, reconciliation and payouts. Recurv is fully branded as your own product when we install it."
-        secondaryHref="/platform-overview"
-        secondaryLabel="Download the platform overview"
       />
       <PlatformSection>
         <DarkPanel>

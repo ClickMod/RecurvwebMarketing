@@ -463,9 +463,6 @@ export function FinalCta({ title, accent, body }: { title: string; accent?: stri
           <PlatformButton href="/book-a-demo" className="w-full">
             Book a demo
           </PlatformButton>
-          <PlatformButton href="/platform-overview" variant="secondary" className="w-full">
-            Take the platform overview to your team
-          </PlatformButton>
           <p className="m-0 pt-1.5 text-[13px] leading-5" style={{ color: t.inkSoft }}>
             Or email{" "}
             <a href="mailto:riaan@clickmod.co.za" className="font-medium transition-colors duration-[140ms] hover:text-[var(--primary)]" style={{ color: t.ink }}>

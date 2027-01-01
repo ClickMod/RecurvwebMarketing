@@ -70,8 +70,6 @@ export default function PlatformHomePage() {
         title="Earn more from the business customers"
         accent="you already have."
         body="Recurv is a white label payment platform for banks, payment processors and mobile money operators. It sits on top of the payment systems you already run. You provide recurring billing, collections and reconciliation directly to your business customers, under your brand, so they have more reasons to stay with you. You set the fees, so every merchant on Recurv adds to your income."
-        secondaryHref="/platform-overview"
-        secondaryLabel="Download the platform overview"
         chips={["MANDATES", "BILLING", "COLLECTIONS", "RECONCILIATION", "PAYOUTS"]}
         visual={<MerchantPortalVisual />}
       />

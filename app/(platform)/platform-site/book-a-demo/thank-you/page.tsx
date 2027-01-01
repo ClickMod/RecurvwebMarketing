@@ -33,11 +33,11 @@ export default function DemoThankYouPage() {
               Your Recurv demo <span style={{ color: t.lilac }}>is booked</span>
             </h1>
             <p className="m-0 text-[16px] leading-7 lg:text-[18px] lg:leading-7" style={{ color: t.inkOnDeepSoft }}>
-              We sent the meeting details to your email. In the meantime, you can take the platform overview to your team.
+              We sent the meeting details to your email.
             </p>
           </div>
-          <PlatformButton href="/platform-overview" variant="onDark">
-            Take the platform overview to your team
+          <PlatformButton href="/" variant="onDark">
+            Back to home
           </PlatformButton>
         </div>
       </PlatformContainer>
